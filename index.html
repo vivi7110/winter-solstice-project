@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>冬至知識全攻略 - 暖暖過冬</title>
+    <style>
+        :root {
+            --primary-red: #d32f2f;
+            --primary-gold: #ffb300;
+            --bg-color: #fdfbf7;
+            --text-color: #333;
+            --card-bg: #fff;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* 飄雪特效容器 */
+        #snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: #b0d4ff;
+            font-size: 1em;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(100vh); }
+        }
+
+        /* 標題區 */
+        header {
+            background: linear-gradient(135deg, var(--primary-red), #b71c1c);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+
+        /* 導航列 */
+        nav {
+            display: flex;
+            justify-content: center;
+            background: #fff;
+            padding: 10px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        nav button:hover {
+            background-color: #ffebee;
+            color: var(--primary-red);
+        }
+
+        nav button.active {
+            background-color: var(--primary-red);
+            color: white;
+        }
+
+        /* 內容區 */
+        main {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+            min-height: 60vh;
+        }
+
+        .section {
+            display: none; /* 預設隱藏 */
+            animation: fadeIn 0.5s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary-red);
+        }
+
+        h2 {
+            color: var(--primary-red);
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .highlight {
+            background-color: #fff8e1;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-weight: bold;
+            color: #d84315;
+        }
+
+        /* 特殊區塊樣式 */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .food-card {
+            text-align: center;
+            border: 1px solid #eee;
+            border-radius: 10px;
+            padding: 15px;
+            transition: transform 0.2s;
+        }
+
+        .food-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .emoji-icon {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* 測驗樣式 */
+        .quiz-option {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: #f5f5f5;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .quiz-option:hover {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+
+        .correct {
+            background: #c8e6c9 !important;
+            border-color: #4caf50 !important;
+        }
+
+        .wrong {
+            background: #ffcdd2 !important;
+            border-color: #f44336 !important;
+        }
+
+        .feedback {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #333;
+            color: #fff;
+            margin-top: 40px;
+        }
+
+        /* 趣味冷知識 */
+        .fun-fact {
+            background: #e0f7fa;
+            border-left-color: #00bcd4;
+        }
+    </style>
+</head>
+<body>
+
+<div id="snow-container"></div>
+
+<header>
+    <h1❄️ 冬至全攻略</h1>
+    <p>從天文科學到一碗暖暖的湯圓</p>
+</header>
+
+<nav>
+    <button class="active" onclick="showSection('intro')">🏠 首頁</button>
+    <button onclick="showSection('elementary')">🎒 國小 (習俗)</button>
+    <button onclick="showSection('junior')">📘 國中 (科學)</button>
+    <button onclick="showSection('high')">🎓 高中 (歷史)</button>
+    <button onclick="showSection('quiz')">💡 小測驗</button>
+</nav>
+
+<main>
+    <div id="intro" class="section active">
+        <div class="card">
+            <h2>什麼是冬至？</h2>
+            <p>冬至是北半球一年當中<strong>白天最短、黑夜最長</strong>的一天。</p>
+            <p>過了這天，太陽就會慢慢「回來」，白天會越來越長喔！這是一個象徵「希望」與「團圓」的日子。</p>
+            <div style="text-align: center; font-size: 5rem; margin: 20px;">
+                🌞 🌏
+            </div>
+        </div>
+        
+        <div class="card fun-fact">
+            <h3>💡 趣味冷知識：你是氣象預言家</h3>
+            <p>俗話說：<strong>「乾冬至，濕過年」</strong></p>
+            <p>如果冬至這天是晴天，過年就很可能會下雨；反之亦然。趕快看看窗外，預測一下今年春節的天氣吧！</p>
+        </div>
+    </div>
+
+    <div id="elementary" class="section">
+        <div class="card">
+            <h2>😋 為什麼要吃這些？</h2>
+            <p>冬至不只是天氣冷，更是吃美食的好理由！看看南北方有什麼不同：</p>
+            
+            <div class="grid-2">
+                <div class="food-card">
+                    <span class="emoji-icon">🥣</span>
+                    <h3>南方吃湯圓</h3>
+                    <p><strong>寓意：</strong>團圓、圓滿</p>
+                    <p><strong>傳說：</strong>吃一顆長一歲！記得紅色白色都要吃，代表金銀財寶滾滾來。</p>
+                </div>
+                <div class="food-card">
+                    <span class="emoji-icon">🥟</span>
+                    <h3>北方吃水餃</h3>
+                    <p><strong>寓意：</strong>保住耳朵</p>
+                    <p><strong>傳說：</strong>醫聖張仲景為了治療窮人凍傷的耳朵，把羊肉包在麵皮裡做成「嬌耳」。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="junior" class="section">
+        <div class="card">
+            <h2>🌏 天文與地理：影子的秘密</h2>
+            <p>對於正在學地科的你，這是冬至發生的科學原理：</p>
+            <ul>
+                <li><strong>時間：</strong>通常在 12月21日 或 22日。</li>
+                <li><strong>太陽位置：</strong>直射 <span class="highlight">南回歸線 (23.5°S)</span>。</li>
+                <li><strong>現象：</strong>北半球白晝最短。</li>
+            </ul>
+        </div>
+
+        <div class="card" style="border-left-color: #2196f3;">
+            <h3>🔦 實驗：影子會變長？</h3>
+            <p>因為太陽照射的角度最斜（高度角最低），如果你在冬至正中午站在操場上，你的影子會是<strong>一年當中最長</strong>的！</p>
+            <div style="background: #333; color: white; padding: 20px; border-radius: 10px; text-align: center;">
+                ☀️ 
+                <br><br>
+                &nbsp;&nbsp;&nbsp;🚶‍♂️ .......(超長的影子).......
+            </div>
+        </div>
+    </div>
+
+    <div id="high" class="section">
+        <div class="card">
+            <h2>📜 歷史與哲學：冬至大如年</h2>
+            <p>在古代，冬至的地位比現在重要得多，甚至就是「過年」。</p>
+            
+            <div style="margin-top: 20px;">
+                <h4>1. 周朝的新年</h4>
+                <p>周朝曆法以冬至所在的月份為「正月」。所以當時冬至就是大年初一，直到漢武帝太初曆才改變。</p>
+            </div>
+            
+            <hr>
+            
+            <div style="margin-top: 20px;">
+                <h4>2. 最早被測定的節氣</h4>
+                <p>3000多年前，周公利用「土圭」測量日影，發現這天影子最長，從而確立冬至。</p>
+            </div>
+
+            <hr>
+
+            <div style="margin-top: 20px;">
+                <h4>3. 一陽生</h4>
+                <p>哲學上，冬至是陰氣盛極而衰，陽氣開始萌芽的轉折點。代表否極泰來，是一個吉兆。</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="quiz" class="section">
+        <div class="card">
+            <h2>🎓 冬至小達人挑戰</h2>
+            <p>考考你剛剛有沒有認真看！</p>
+
+            <div id="q1">
+                <p><strong>Q1. 冬至這一天，太陽直射哪裡？</strong></p>
+                <button class="quiz-option" onclick="checkAnswer(this, false, 'q1')">A. 北回歸線</button>
+                <button class="quiz-option" onclick="checkAnswer(this, false, 'q1')">B. 赤道</button>
+                <button class="quiz-option" onclick="checkAnswer(this, true, 'q1')">C. 南回歸線</button>
+                <div class="feedback"></div>
+            </div>
+
+            <hr>
+
+            <div id="q2">
+                <p><strong>Q2. 俗話說「吃過冬至圓」會怎麼樣？</strong></p>
+                <button class="quiz-option" onclick="checkAnswer(this, true, 'q2')">A. 長一歲</button>
+                <button class="quiz-option" onclick="checkAnswer(this, false, 'q2')">B. 變聰明</button>
+                <button class="quiz-option" onclick="checkAnswer(this, false, 'q2')">C. 不會變老</button>
+                <div class="feedback"></div>
+            </div>
+
+            <hr>
+
+            <div id="q3">
+                <p><strong>Q3. 冬至正中午，我們在台灣看到的影子長度是？</strong></p>
+                <button class="quiz-option" onclick="checkAnswer(this, false, 'q3')">A. 一年中最短</button>
+                <button class="quiz-option" onclick="checkAnswer(this, true, 'q3')">B. 一年中最長</button>
+                <button class="quiz-option" onclick="checkAnswer(this, false, 'q3')">C. 跟平常一樣</button>
+                <div class="feedback"></div>
+            </div>
+
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>© 2024 冬至知識小百科 | 祝大家冬至快樂，圓圓滿滿！</p>
+</footer>
+
+<script>
+    // 標籤切換邏輯
+    function showSection(sectionId) {
+        // 隱藏所有區塊
+        document.querySelectorAll('.section').forEach(sec => {
+            sec.classList.remove('active');
+        });
+        
+        // 移除所有按鈕的 active 狀態
+        document.querySelectorAll('nav button').forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        // 顯示目標區塊
+        document.getElementById(sectionId).classList.add('active');
+        
+        // 設定按鈕 active 狀態 (簡單對應)
+        const buttons = document.querySelectorAll('nav button');
+        if(sectionId === 'intro') buttons[0].classList.add('active');
+        if(sectionId === 'elementary') buttons[1].classList.add('active');
+        if(sectionId === 'junior') buttons[2].classList.add('active');
+        if(sectionId === 'high') buttons[3].classList.add('active');
+        if(sectionId === 'quiz') buttons[4].classList.add('active');
+    }
+
+    // 測驗邏輯
+    function checkAnswer(btn, isCorrect, qId) {
+        const parent = document.getElementById(qId);
+        const feedback = parent.querySelector('.feedback');
+        
+        // 鎖定該題選項，避免重複點擊
+        const buttons = parent.querySelectorAll('.quiz-option');
+        buttons.forEach(b => b.disabled = true);
+
+        if (isCorrect) {
+            btn.classList.add('correct');
+            feedback.innerHTML = "✅ 答對了！太厲害了！";
+            feedback.style.color = "green";
+        } else {
+            btn.classList.add('wrong');
+            feedback.innerHTML = "❌ 答錯囉！再看一次文章吧！";
+            feedback.style.color = "red";
+            
+            // 標示出正確答案
+            buttons.forEach(b => {
+                if (b.onclick.toString().includes('true')) {
+                    b.classList.add('correct');
+                }
+            });
+        }
+    }
+
+    // 飄雪特效
+    function createSnowflake() {
+        const snowContainer = document.getElementById('snow-container');
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+        snowflake.innerHTML = '❄';
+        
+        // 隨機位置與大小
+        snowflake.style.left = Math.random() * 100 + 'vw';
+        snowflake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+        snowflake.style.animationDuration = (Math.random() * 3 + 2) + 's'; // 2~5秒落地
+        snowflake.style.opacity = Math.random();
+
+        snowContainer.appendChild(snowflake);
+
+        // 動畫結束後移除元素
+        setTimeout(() => {
+            snowflake.remove();
+        }, 5000);
+    }
+
+    // 每 200 毫秒產生一片雪花
+    setInterval(createSnowflake, 200);
+
+</script>
+
+</body>
+</html>
